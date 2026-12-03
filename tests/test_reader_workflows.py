@@ -35,7 +35,7 @@ def pytest_at(cwd, *targets, status=0, env=None):
     return run(cwd, sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *targets, status=status, env=env)
 
 
-@pytest.mark.parametrize("chapter,count", [("ch07", 31), ("ch08", 10), ("ch09", 28), ("ch10", 57), ("ch11", 29)])
+@pytest.mark.parametrize("chapter,count", [("ch07", 36), ("ch08", 10), ("ch09", 28), ("ch10", 57), ("ch11", 29)])
 def test_final_package_is_self_contained(tmp_path, chapter, count):
     package = tmp_path / chapter
     shutil.copytree(ROOT / chapter, package, ignore=IGNORED)
@@ -96,6 +96,33 @@ def test_ch11_focused_target_uses_staged_configuration(tmp_path):
     assert "1 failed" in red and "AssertionError" in red
     shutil.copy2(ROOT / "ch11/deployment.json", tmp_path / "deployment.json")
     assert "1 passed" in pytest_at(tmp_path, target)
+
+
+def test_ch11_rollout_policy_and_release_gate(tmp_path):
+    for name in ("rollout_policy.py", "test_rollout_policy.py"):
+        shutil.copy2(ROOT / "teaching/ch11" / name, tmp_path / name)
+    shutil.copy2(ROOT / "ch11/captures/deployment_policy_value/before/deployment.json", tmp_path / "deployment.json")
+    assert "1 failed, 4 passed" in pytest_at(tmp_path, "test_rollout_policy.py", status=1)
+    shutil.copy2(ROOT / "teaching/ch11/deployment.json", tmp_path / "deployment.json")
+    assert "5 passed" in pytest_at(tmp_path, "test_rollout_policy.py")
+
+    gate_script = ROOT / "ch11/teaching/release_gate.py"
+    gate = runpy.run_path(str(gate_script))
+    plan = tmp_path / "plan.txt"
+    plan.write_text("service=sample-api\npolicy=PASS\n", encoding="utf-8")
+    digest = gate["plan_digest"](plan)
+    approval = tmp_path / "approval.json"
+    approval.write_text(
+        f'{{"approver": "release-owner", "target": "production/sample-api", '
+        f'"plan_digest": "{digest}", "expires_at": "2030-04-25T10:00:00+00:00"}}\n',
+        encoding="utf-8",
+    )
+    ok = run(tmp_path, sys.executable, str(gate_script), str(plan), str(approval), "production/sample-api", "2030-04-25T09:30:00+00:00")
+    assert "gate=OPEN dry_run=true" in ok
+    expired = run(tmp_path, sys.executable, str(gate_script), str(plan), str(approval), "production/sample-api", "2030-04-25T10:15:00+00:00", status=4)
+    assert "gate_failure=approval has expired" in expired and "gate=CLOSED" in expired
+    naive = run(tmp_path, sys.executable, str(gate_script), str(plan), str(approval), "production/sample-api", "2030-04-25T09:30:00", status=1)
+    assert "tool_error=unreadable gate input" in naive
 
 
 @pytest.mark.parametrize("patch,target,red_count,green_count", [

@@ -12,7 +12,7 @@ This internal package keeps the green shared-client alert seam, the complete ret
 - `test_retrieval.py` checks provenance, selection, the four-chunk limit, prompt injection, and partial versus complete recall.
 - `mcp_policy.py` models host-selected resources and prompts plus read, propose, and apply tool postures. It rejects the lethal trifecta within one tool or across the host's composed toolset.
 - `test_mcp_policy.py` checks host selection, all three postures, explicit approval, target allowlists, and lethal-trifecta containment.
-- `parity.md` preserves the earlier staged-code and session mapping. Its retrieval listing labels are historical; the current chapter uses the source-selection trace described below.
+- `parity.md` preserves the earlier staged-code and session mapping. Its retrieval listing labels are historical; the current chapter prints compact versions of the starting alert sender, shared-client test, and import guard in Listings 9.3–9.5 (while top-level `alerts.py`, `test_alerts.py`, and `test_house_rules.py` retain the full maintained green suite) and uses the source-selection trace described below.
 - `test_package_parity.py` checks the staged rule, alert repair, parity map, replay locality, and pytest discovery boundary.
 - `pytest.ini` limits top-level discovery to maintained green tests and excludes capture internals.
 - `run_checks.py` replays the historical capture and checks the current package.

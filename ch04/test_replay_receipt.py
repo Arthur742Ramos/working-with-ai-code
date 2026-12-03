@@ -36,3 +36,8 @@ def test_replay_requires_matching_receipt():
         send_with_retry(
             original, lambda _: ApiResult(409, ""),
         )
+    duplicate = '{"code": "conflict", ' + receipt[1:]
+    with pytest.raises(RuntimeError):
+        send_with_retry(
+            original, lambda _: ApiResult(409, duplicate),
+        )

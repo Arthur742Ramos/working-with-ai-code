@@ -7,7 +7,7 @@
   "review_scope": "The historical review receipt does not certify this follow-on correction.",
   "publication_sha256": {
     ".gitignore": "730b3862ec98ffae4c6e9b21543aa83ef1543cb4ef9598d50087279ece2ed8dd",
-    "README.md": "1fd76f69c478e02a85339a37faf90cfcb0ea59c35b33a86932178100e7d2823e",
+    "README.md": "64e95d4c18d0a24950f80c9bff0f36a230e9af604ef53f022c6a38beaee592dd",
     "captures/incident_orphan_product_policy/.gitignore": "5b561aa9ae36ca5ff408c3a22ce239167f80f4d3b6ef53ff095a6136fb824aa8",
     "captures/incident_orphan_product_policy/README.md": "173464e750ad3ecc2c12ce001a5d9da5842493db37cac9b00bfbe14e07b0267e",
     "captures/incident_orphan_product_policy/before/seed.py": "725779b8202a0a2ef77ea6e089153e36d995215cfcf310f07a54c4e6b3bc27b3",
@@ -36,6 +36,8 @@
     "corrections/missing_product_logging/evidence/logging-red.exitstatus": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
     "corrections/missing_product_logging/evidence/logging-red.txt": "669a5453af9a26a91ff1e6ecda0a62ce799f62a8e8570bef20ccd281b73f4f6b",
     "corrections/missing_product_logging/request-logging.diff": "d7309ffd0011f1ce8ac461fbfc25be1d26a91d128f253603f669c9e81012ebbf",
+    "reader_session/checks.py": "469d4ddc30262d8becb0f648abda47291f0856f334d49e41c4d0f9af0814494b",
+    "reader_session/orders.py": "85f63c54cadb291f911cf6e6af0f62ae0c87fb534b9c9fcba2e490fbc39a7085",
     "run_checks.py": "37e1a13683b9a30413e37ed84144573a80f60b8e51880aac47c907a5910b2eac",
     "seed.py": "725779b8202a0a2ef77ea6e089153e36d995215cfcf310f07a54c4e6b3bc27b3",
     "server.py": "cbdf740570da0e3790de2d1a42e1004b0a6b7e3a86ae54f668de714fe77d2fb7",

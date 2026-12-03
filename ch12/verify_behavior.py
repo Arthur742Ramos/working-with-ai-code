@@ -15,7 +15,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 CAPTURE = ROOT / "captures" / "benchmark_denominator"
-RUNNER_SHA256 = "fccea0c62f6903e35b6c75b1ab2d2a513412e75423ac2b7f5c56cdde068104cd"
+RUNNER_SHA256 = "5400e25a28faea082f74c2820256f8103e884a724b8d078e710d968d19364d4e"
 CARET_CONTEXT = (
     "    self.assertEqual(rate, 0.50)\n"
     "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^\n"

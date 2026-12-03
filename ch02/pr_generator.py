@@ -6,10 +6,10 @@ from jsonschema import ValidationError, validate
 from local_fixture import FIXED_DIFF, chat
 from schema import SCHEMA
 
-SYSTEM_PROMPT = """You are a senior software
-engineer writing pull request descriptions.
-Return valid JSON matching the requested
-schema. Return no markdown or explanation."""
+SYSTEM_PROMPT = """Describe the supplied diff for a
+code reviewer. Return valid JSON matching the
+requested schema. Return no markdown or
+explanation."""
 
 
 def get_git_diff() -> str:
@@ -138,6 +138,6 @@ if __name__ == "__main__":
                 json.dump(pr, f, indent=2)
             print("(JSON saved to pr_description.json)",
                   file=sys.stderr)
-        except ValueError as e:
+        except (ValueError, RuntimeError) as e:
             print(f"Error: {e}", file=sys.stderr)
             sys.exit(1)

@@ -82,7 +82,7 @@ or replace the top-level green implementation.
 ## Chapter listing map
 
 - Listing 6.1 matches `listing_6_1.py`. It uses `ValidationError` directly for readability and retains the captured before-state's permissive `int` predicate. The captured fixture and top-level green `validator.py` retain the original `E` alias; the green implementation uses the accepted strict predicate. The listing file is a later presentation artifact and is outside the historical replay checksums.
-- Listing 6.2 excerpts four contract-derived cases from top-level `test_validator.py`.
+- Listing 6.2 prints all eight contract-derived cases from top-level `test_validator.py`.
 - Listings 6.4 and 6.5 together match top-level `test_bool_is_not_accepted_as_int.py`. The capture copy is behaviorally identical but retains the original capture docstring and usage-line wrapping.
 - Listing 6.3 matches top-level `validate_config.py` with no intentional code difference.
 

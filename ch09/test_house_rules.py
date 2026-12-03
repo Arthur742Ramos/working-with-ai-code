@@ -14,6 +14,7 @@ UNAPPROVED_HTTP_MODULES = {
     "requests",
     "socket",
     "urllib",
+    "urllib3",
 }
 
 
