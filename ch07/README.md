@@ -10,7 +10,7 @@ This self-contained package keeps the bounded tool-use loop, the final JSON vali
 - `orchestrate.py` is the scripted coordination example in Listing 7.6; `test_orchestrate.py` checks local validation, integration, and the redispatch limit.
 - `issue_injection.py` is Listing 7.7. Run `python3 issue_injection.py` to see the host deny a scripted request to call a disabled messaging tool. Both the model and tool are simulated; no message is sent.
 - `teaching/orchestrate_adapters.py` coordinates three worker requests, creates scoped adapter files in a temporary workspace, and checks the assembled result. Offline workers are scripted; live mode sends separate requests to a configured chat-completions-compatible endpoint.
-- `validator.py` is the maintained green after-state exercised by the package tests. It is support code, not a separate numbered listing.
+- The chapter prints a compact starting validator. `captures/strict_float_validator/before/validator.py` is the equivalent reconstructed starting state in the preserved capture; its formatting differs. `validator.py` is the maintained green after-state.
 - `cli.py` is the runnable command-line wrapper for the validator. It is support code, not a numbered listing.
 - Tables 7.1 through 7.6 describe stop conditions, workflow choice, worker contracts, failure routing, recovery budgets, and autonomy postures. They are conceptual decision aids and have no executable table artifact in this package.
 
@@ -18,7 +18,7 @@ This self-contained package keeps the bounded tool-use loop, the final JSON vali
 
 - `test_agent_loop.py` checks final text, allowed tool execution, forbidden tools, and step-budget exhaustion.
 - `test_issue_injection.py` checks the denied request, a benign issue, and a control in which the harmless simulated tool is allowed.
-- `test_validator.py` contains nine final-state checks, including the explicit policy that a `float` subclass is rejected.
+- `test_validator.py` contains nine final-state checks, including the explicit policy that a `float` subclass is rejected. `test_printed_neighbors.py` contains the three neighboring checks printed in the chapter.
 - `fixtures/` contains one schema plus valid and invalid configuration files for the CLI.
 - `pytest.ini` limits top-level discovery to `test_*.py` outside `captures/`, so historical capture internals run only through their replay command.
 - `captures/strict_float_validator/` preserves the reconstructed red before-state, exact one-line patch, stored origin evidence, and isolated replay runner.
@@ -31,7 +31,7 @@ Run from this directory:
 python3 -m pytest -q -p no:cacheprovider
 ```
 
-The expected result is 35 passing tests: four bounded-loop tests, three injection-example tests, nine validator tests, fifteen adapter-orchestration checks, and four checks of the printed coordinator. Pytest does not recurse into `captures/`.
+The expected result is 38 passing tests: four bounded-loop tests, three injection-example tests, nine validator tests, three printed neighboring checks, fifteen adapter-orchestration checks, and four checks of the printed coordinator. Pytest does not recurse into `captures/`.
 
 ## Run the orchestration example
 
