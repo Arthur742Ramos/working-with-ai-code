@@ -53,6 +53,7 @@ def main():
             historical, expect_failure=True)
     print("CURRENT PACKAGE: corrected fixture and full regression suite", flush=True)
     run(["test_pr_generator.py"], ROOT)
+    run(["test_cli_retry.py"], ROOT)
     print("PASS: frozen historical replay and follow-on fixture correction")
 
 

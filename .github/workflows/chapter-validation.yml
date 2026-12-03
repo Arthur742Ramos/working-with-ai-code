@@ -18,6 +18,7 @@ on:
       - 'ch11/**'
       - 'ch12/**'
       - 'appA/**'
+      - 'teaching/**'
       - 'tests/**'
       - '.github/workflows/chapter-validation.yml'
   push:
@@ -38,6 +39,7 @@ on:
       - 'ch11/**'
       - 'ch12/**'
       - 'appA/**'
+      - 'teaching/**'
       - 'tests/**'
       - '.github/workflows/chapter-validation.yml'
   workflow_dispatch:
@@ -88,6 +90,7 @@ jobs:
         run: |
           python run_checks.py
           python -m pytest -q -p no:cacheprovider
+          python test_cli_retry.py
       - name: Chapter 3 green checks and non-recording replay
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         working-directory: ch03
@@ -95,7 +98,7 @@ jobs:
           python focused_test.py event_processor.py
           python full_capture_check.py event_processor.py
           python -m pytest -qq -p no:cacheprovider
-          python -m pytest -q -p no:cacheprovider test_baseline.py
+          python -m pytest -q -p no:cacheprovider test_baseline.py test_events_contract.py
           python -m py_compile event_processor_initial.py rate_limit_decorator.py rate_limit_redis.py
           python -m pytest -q -p no:cacheprovider branch_tests
           python captures/event_processor_missing_events/run_capture.py
@@ -117,6 +120,7 @@ jobs:
           python tests/test_orphan_policy_broader.py
           python tests/test_capture_inventory.py -v
           python run_checks.py
+          (cd reader_session && python checks.py focused && python checks.py broader && python checks.py logging && python checks.py plan)
       - name: Chapter 6 green checks and non-recording replay
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         working-directory: ch06
@@ -144,6 +148,7 @@ jobs:
         working-directory: ch07
         run: |
           python -m pytest -q -p no:cacheprovider
+          python orchestrate.py
           python cli.py --schema fixtures/schema.json --config fixtures/config-valid.json
           if invalid_output=$(python cli.py --schema fixtures/schema.json --config fixtures/config-invalid.json); then
             echo 'Invalid config unexpectedly passed' >&2
@@ -186,6 +191,7 @@ jobs:
           python incident_triage.py incident.jsonl deploy-104
           python pipeline.py
           python captures/deployment_policy_value/run_capture.py
+          (cd ../teaching/ch11 && python -m pytest -q -p no:cacheprovider test_rollout_policy.py)
       - name: Reader-workflow and capture regressions
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         run: python -m pytest -q -p no:cacheprovider tests
@@ -225,6 +231,8 @@ jobs:
       - name: Chapter 1 focused, broader and non-recording replay
         working-directory: ch01
         run: |
+          python check_limiter.py outage
+          python check_limiter.py healthy
           python tests/focused_test.py
           python tests/broader_test.py
           python captures/fallback_observability/run_capture.py

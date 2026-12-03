@@ -20,6 +20,8 @@ explicit empty list remains an empty batch.
   Branch A and Branch B artifacts from the checkpoint-and-branch example.
 - `focused_test.py` runs the focused checks against a named module.
 - `full_capture_check.py` runs the broader three-case check against a named module.
+- `test_baseline.py` is Listing 3.2, checking one valid event.
+- `test_events_contract.py` is Listings 3.3 and 3.5 after the empty-batch update, checking the missing-events `ValueError` and the zero average for an empty batch.
 - `test_event_processor.py` is the complete maintained top-level suite.
 - `pytest.ini` keeps top-level pytest discovery out of `captures/`.
 - `captures/event_processor_missing_events/` preserves the immutable red before-state, exact patch, raw evidence, and replay runner.
@@ -88,14 +90,15 @@ naive-as-UTC input, and malformed values. These are follow-up checks on the
 maintained implementation; they do not change the missing-events capture or
 extend what its recorded results prove.
 
-The initial happy-path check is separate from the maintained final suite. Run
-it explicitly from this directory:
+The printed chapter checks (`test_baseline.py` and `test_events_contract.py`)
+are separate from the maintained final suite. Run them explicitly from this
+directory:
 
 ```bash
-python3 -m pytest -q -p no:cacheprovider test_baseline.py
+python3 -m pytest -q -p no:cacheprovider test_baseline.py test_events_contract.py
 ```
 
-The historical capture suite is unchanged by this separate check.
+The historical capture suite is unchanged by these separate checks.
 
 The branch files are intentionally outside pytest discovery. Compile them with:
 
@@ -120,9 +123,11 @@ suite. The current implementation has separate tests for non-string fields.
 A `finally` block removes the working directory after success
 or failure. Default replay leaves the stored evidence unchanged.
 
-The current chapter calls the missing-events guard Listing 3.2. The retained
-capture documentation also mentions Listing 3.5, the number used in an
-intervening draft. That historical wording remains with the reviewed evidence.
+The current chapter calls the missing-events guard Listing 3.4, with the
+baseline and contract checks in Listings 3.2, 3.3, and 3.5 and the empty-batch
+zero-average repair in Listing 3.6. The retained capture documentation mentions
+Listing 3.2 and Listing 3.5 from earlier drafts. That historical wording
+remains with the reviewed evidence.
 
 ## Dependencies
 

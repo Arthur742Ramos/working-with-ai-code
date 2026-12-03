@@ -5,6 +5,7 @@ This internal package keeps the accepted rate-limiting implementation, its focus
 ## Files
 
 - `app.py` is the complete green book-state implementation. It retains the per-user, ten-per-minute bounded fallback and routes Flask-Limiter's existing fallback warning through the application logger.
+- `check_limiter.py` is Listing 1.2, a compact single-script check for both the Redis outage and healthy storage paths against `app.py`.
 - `tests/focused_test.py` exercises a genuine Redis connection failure and checks the application-visible warning plus neighboring per-user limits.
 - `tests/broader_test.py` protects the healthy storage path and checks that it emits no fallback warning.
 - `captures/fallback_observability/` preserves the immutable red before-state, accepted one-line patch, raw evidence, session record, and replay runner.
@@ -21,11 +22,13 @@ python3 -m venv .venv
 Then run both maintained top-level checks explicitly:
 
 ```bash
+.venv/bin/python check_limiter.py outage
+.venv/bin/python check_limiter.py healthy
 .venv/bin/python tests/focused_test.py
 .venv/bin/python tests/broader_test.py
 ```
 
-Each script defaults to this package's green `app.py`. Use these explicit commands instead of broad test discovery, which could collect the intentionally red fixtures under `captures/` as if they were top-level checks.
+Each script defaults to this package's green `app.py`. Use these explicit commands instead of broad test discovery, which could collect the intentionally red fixtures under `captures/` as if they were top-level checks. Assigning `limiter.logger = app.logger` routes all logs from this Flask-Limiter 4.1.1 instance through `app.logger` rather than handlers attached to `flask-limiter`, so verify log levels and handlers when integrating the change.
 
 ## Replay the captured repair
 

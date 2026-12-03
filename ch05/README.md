@@ -15,6 +15,7 @@ receipt apply to that historical state, not to the later logging correction.
 - `tests/test_orphan_policy_broader.py` protects a valid summary and the API boundary.
 - `tests/test_request_logging.py` protects the 422 diagnostic, 500 traceback,
   successful-request/cache logs, and missing-order log.
+- `reader_session/orders.py` and `reader_session/checks.py` are the self-contained in-memory SQLite example from Listings 5.4–5.7 (repaired state with `MissingProductError`, `422` response, diagnostic logging, `404` handling, and query-plan check).
 - `captures/incident_orphan_product_policy/` preserves the historical session unchanged.
 - `corrections/missing_product_logging/` records the follow-on diff, evidence and parity.
 - `run_checks.py` verifies the historical capture and current publication separately.
@@ -33,6 +34,12 @@ python3 tests/test_capture_inventory.py
 These scripts are the intended top-level suite. Run them explicitly.
 Recursively collecting `captures/` also collects tests that drive the retained red
 before-state for replay evidence.
+
+To run the compact self-contained reader session (Listings 5.4–5.7):
+
+```bash
+(cd reader_session && python3 checks.py focused && python3 checks.py broader && python3 checks.py logging && python3 checks.py plan)
+```
 
 To rebuild the database and run the service:
 

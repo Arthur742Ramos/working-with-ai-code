@@ -16,6 +16,7 @@ from schema import SCHEMA
 
 fake_anthropic = types.ModuleType("anthropic")
 fake_anthropic.Anthropic = object
+fake_anthropic.AnthropicError = Exception
 with patch.dict(sys.modules, {"anthropic": fake_anthropic}):
     import anthropic_adapter
 
@@ -260,6 +261,35 @@ class AnthropicAdapterTests(unittest.TestCase):
                     anthropic_adapter.ProviderStopError) as caught:
                 anthropic_adapter.chat([])
         self.assertEqual(caught.exception.stop_reason, "max_tokens")
+
+    def test_sdk_error_and_empty_content_raise_provider_error(self):
+        with patch.object(
+            anthropic_adapter,
+            "Anthropic",
+            side_effect=anthropic_adapter.AnthropicError("bad key"),
+        ):
+            with self.assertRaisesRegex(
+                    anthropic_adapter.ProviderError, "Provider request failed"):
+                anthropic_adapter.chat([])
+
+        empty_client = SimpleNamespace(
+            messages=SimpleNamespace(
+                create=lambda **_request: SimpleNamespace(
+                    stop_reason="end_turn", content=[]
+                )
+            )
+        )
+        with patch.object(
+            anthropic_adapter, "Anthropic", return_value=empty_client
+        ):
+            with self.assertRaisesRegex(
+                    anthropic_adapter.ProviderError, "Model returned no text"):
+                anthropic_adapter.chat([])
+
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(
+                    anthropic_adapter.ProviderError, "ANTHROPIC_MODEL"):
+                anthropic_adapter.chat([])
 
 
 if __name__ == "__main__":
