@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_proposal_satisfies_policy ________________________
+test_rollout_policy.py:11: in test_proposal_satisfies_policy
+    assert policy_violations(plan) == []
+E   AssertionError: assert ['max_unavail...st be 0 or 1'] == []
+E     
+E     Left contains one more item: 'max_unavailable must be 0 or 1'
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED test_rollout_policy.py::test_proposal_satisfies_policy - AssertionErro...
+1 failed in 0.01s

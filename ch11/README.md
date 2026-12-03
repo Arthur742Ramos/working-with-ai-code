@@ -4,16 +4,17 @@ This internal package keeps the green deployment-policy example, operational fix
 
 ## Files
 
-- `deployment_guard.py` contains the complete policy, approval-surface, and post-change verification implementation. Its unavailable-capacity branch matches Listing 11.1 exactly after removing function indentation.
+- `deployment_guard.py` contains the complete policy, approval-surface, and post-change verification implementation. The separate reader session tests the same unavailable-capacity rule in a compact module.
 - `deployment.json` is the green book state. Its six-replica rollout sets `max_unavailable` to `1`.
-- `pipeline.py` preserves launched child exit codes, reports a launch error with `tool_error` and exit `127`, and stops before the production write boundary. Its two printed functions map to Listing 11.2.
-- `incident_triage.py` builds the bounded selector in Listing 11.3 and renders `incident.jsonl` as the exact Listing 11.4 timeline.
-- `listing_11_5.txt` is the maintained byte-exact post-change evidence packet for Listing 11.5.
+- `pipeline.py` preserves launched child exit codes, reports a launch error with `tool_error` and exit `127`, and stops before the production write boundary. Its two printed functions map to Listing 11.3.
+- `incident_triage.py` builds the bounded selector in Listing 11.4 and renders `incident.jsonl` as the exact Listing 11.5 timeline.
+- `listing_11_5.txt` is the maintained byte-exact post-change evidence packet for Listing 11.6.
 - `observation.json` supplies generic post-change facts used by verification.
-- `test_deployment_guard.py`, `test_incident_triage.py`, and `test_pipeline.py` preserve the 24 operational checks used by the captured broader run.
-- `test_listing_parity.py` adds five checks, one for each staged listing.
-- `parity.md` records exact source, excerpting, formatting, command-output, and artifact mappings for Listings 11.1 through 11.5.
-- `pytest.ini` prevents top-level pytest discovery from collecting the intentionally red capture test.
+- `test_deployment_guard.py`, `test_incident_triage.py`, and `test_pipeline.py` preserve the 24 operational checks used by the earlier captured broader run.
+- `test_listing_parity.py` retains five checks from the earlier listing layout; the operational code they check remains unchanged.
+- `parity.md` records source, excerpting, command-output, and artifact mappings for Listings 11.1 through 11.7.
+- `pytest.ini` and `conftest.py` prevent default pytest discovery from collecting the intentionally red captures and the later teaching checks.
+- `teaching/reader_session/` contains the three reader files and red/green evidence for the new printed session. `teaching/verify_reader_reproduction.py` replays those files and checks the gate and its setup.
 - `captures/deployment_policy_value/` preserves the immutable red before-state, focused test, exact one-line patch, raw evidence, and package-local replay runner.
 
 ## Verify the final implementation
@@ -40,13 +41,13 @@ The pipeline stops at `READY_FOR_APPROVAL`. It performs no production write, pro
 
 ## Replay the captured repair
 
-Run from this directory:
+The previously printed session remains preserved as historical evidence. Run its replay from this directory:
 
 ```bash
 python3 captures/deployment_policy_value/run_capture.py
 ```
 
-Replay reconstructs the disposable red and repaired states from files inside this package, compares focused red, exact patch, focused green, and 24-test broader green with stored evidence, then runs all 29 top-level package tests. It verifies package-local checksums and removes temporary work on success or failure. Default replay does not rewrite evidence.
+That historical replay reconstructs the disposable red and repaired states from files inside this package, compares focused red, exact patch, focused green, and 24-test broader green with stored evidence, then runs all 29 top-level package tests. It verifies package-local checksums and removes temporary work on success or failure. Default replay does not rewrite evidence.
 
 The original 24-test canonical-support output remains in `evidence/canonical-support-green.txt` as historical origin provenance. Replay checksum-verifies that artifact but does not locate or execute the original repository-root files. The separately labeled `evidence/final-package-green.txt` records the current package-local suite.
 

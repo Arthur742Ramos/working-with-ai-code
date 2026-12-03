@@ -1,0 +1,10 @@
+--- a/deployment.json
++++ b/deployment.json
+@@ -1,6 +1,6 @@
+ {
+   "replicas": 6,
+   "rollout": {
+-    "max_unavailable": 2
++    "max_unavailable": 1
+   }
+ }

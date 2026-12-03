@@ -1,0 +1,12 @@
+--- a/orders.py
++++ b/orders.py
+@@ -69,6 +69,9 @@
+                 self.cache[order_id] = result
+             return 200, self.cache[order_id]
+         except MissingProductError as exc:
++            self.logs.append(
++                f"ERROR order={order_id} 422 {exc}"
++            )
+             return 422, {"error": str(exc)}
+         except Exception:
+             self.logs.append(f"ERROR order={order_id} 500")

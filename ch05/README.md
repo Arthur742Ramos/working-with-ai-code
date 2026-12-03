@@ -17,8 +17,8 @@ receipt apply to that historical state, not to the later logging correction.
   successful-request/cache logs, and missing-order log.
 - `captures/incident_orphan_product_policy/` preserves the historical session unchanged.
 - `corrections/missing_product_logging/` records the follow-on diff, evidence and parity.
-- `run_checks.py` verifies the historical capture and current publication separately.
-- `examples/orphan_probe.py` is the chapter's independent two-order reproduction. It starts with the missing-product bug; adding the guard printed in section 5.4.5 produces the named error. It does not run the captured service or its HTTP, cache, and logging checks.
+- `run_checks.py` verifies the historical capture, current publication, and printed reader session separately.
+- `reader_session/` is the complete incident printed in section 5.4: the starting service, four-mode checks, both patches, six recorded outputs, and a replay runner. It uses an in-memory database and returns an HTTP-style status and body without opening a network listener.
 - `examples/test_order_assertions.py` is the intentionally failing Chapter 5 assertion example. `conftest.py` excludes this directory and the historical capture from broad pytest collection; the examples run through explicit tests.
 
 ## Run the green checks
@@ -30,7 +30,7 @@ python3 tests/test_orphan_policy.py
 python3 tests/test_orphan_policy_broader.py
 python3 tests/test_request_logging.py
 python3 tests/test_capture_inventory.py
-python3 tests/test_orphan_probe.py
+python3 reader_session/replay.py
 ```
 
 These scripts are the intended top-level suite. Run them explicitly.

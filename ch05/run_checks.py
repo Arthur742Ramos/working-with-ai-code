@@ -108,6 +108,8 @@ def main():
         check_logging(corrected, "logging-green", 0)
         print(run([sys.executable, str(ROOT / "tests/test_capture_inventory.py")], ROOT), end="")
 
+    print("PRINTED READER SESSION: replaying both repairs")
+    print(run([sys.executable, str(ROOT / "reader_session/replay.py")], ROOT), end="")
     verify_publication()
     if before != package_checksums() or manifest_before != (ROOT / MANIFEST).read_bytes():
         raise RuntimeError("maintained files changed during replay")

@@ -1,0 +1,2 @@
+SEED: order=7 code=90233 qty=2
+PASS: MissingProductError: order 7 references missing product 90233

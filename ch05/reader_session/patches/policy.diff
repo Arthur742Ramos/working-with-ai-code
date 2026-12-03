@@ -1,0 +1,34 @@
+--- a/orders.py
++++ b/orders.py
+@@ -2,6 +2,10 @@
+ import sqlite3
+ 
+ 
++class MissingProductError(Exception):
++    pass
++
++
+ def seed():
+     db = sqlite3.connect(":memory:")
+     db.row_factory = sqlite3.Row
+@@ -41,6 +45,11 @@
+             "SELECT price FROM products WHERE code = ?",
+             (item["code"],),
+         ).fetchone()
++        if product is None:
++            raise MissingProductError(
++                f"order {order_id} references "
++                f"missing product {item['code']}"
++            )
+         total += product["price"] * item["qty"]
+     return {"order": order_id, "total_cents": total}
+ 
+@@ -59,6 +68,8 @@
+                     return 404, {"error": "no such order"}
+                 self.cache[order_id] = result
+             return 200, self.cache[order_id]
++        except MissingProductError as exc:
++            return 422, {"error": str(exc)}
+         except Exception:
+             self.logs.append(f"ERROR order={order_id} 500")
+             return 500, {"error": "internal error"}

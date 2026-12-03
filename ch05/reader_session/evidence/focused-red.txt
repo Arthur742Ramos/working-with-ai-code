@@ -1,0 +1,2 @@
+SEED: order=7 code=90233 qty=2
+FAIL: TypeError: 'NoneType' object is not subscriptable

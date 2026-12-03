@@ -1,0 +1,1 @@
+items=66 indexes=0 plan=SCAN products
