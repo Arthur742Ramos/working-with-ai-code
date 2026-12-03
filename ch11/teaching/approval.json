@@ -1,0 +1,6 @@
+{
+  "approver": "release-owner",
+  "target": "production/sample-api",
+  "plan_digest": "sha256:c4e6d9a9cb0b057e9a7d4998b09be60458f1fdf252ec58a08dc8ff1a896dc27c",
+  "expires_at": "2030-04-25T10:00:00+00:00"
+}

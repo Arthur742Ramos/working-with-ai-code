@@ -17,6 +17,7 @@ This internal package keeps the green shared-client alert seam, the complete ret
 - `pytest.ini` limits top-level discovery to maintained green tests and excludes capture internals.
 - `run_checks.py` replays the historical capture and checks the current package.
 - `captures/house_rule_seam/` preserves the immutable direct-transport red state, exact three-line repair, raw evidence, and package-local replay runner.
+- `teaching/alert_session/` contains the later reader-layout session: starting alert sender, routing tests, the patch, and the red and green outputs. Its replay uses the current guard and shared client in a temporary project.
 
 ## Current retrieval example
 
@@ -41,7 +42,7 @@ Run from this directory:
 PYTHONDONTWRITEBYTECODE=1 python3 run_checks.py
 ```
 
-The wrapper restores the original README and guard file in a temporary copy before running the unchanged capture verifier. It then runs the current top-level suite. The captured red and green results, patch, checksums, and review receipt remain historical records; the receipt does not certify the later wording change. The original direct replay command expects the historical package, so use the wrapper for this version.
+The wrapper restores the original README and guard file in a temporary copy before running the unchanged capture verifier. It then runs the current top-level suite and the later reader-layout session replay. The original red and green results, patch, checksums, and review receipt remain historical records; the receipt does not certify the later replay or guard formatting. The original direct replay command expects the historical package, so use the wrapper for this version.
 
 The capture metadata retains the repository commit, canonical checksums, and canonical-support green output from the original session as historical provenance. Replay verifies those records as stored evidence only. It does not locate or execute canonical chapter files, repository support code, other chapters, graphics, or Box.
 

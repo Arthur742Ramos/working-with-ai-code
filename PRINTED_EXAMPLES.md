@@ -6,31 +6,36 @@ later chapter revision changes a listing or its presentation.
 
 | Chapter | Current printed surface | Runnable source and check |
 |---|---|---|
-| 1 | Fallback-observability repair in Listings 1.1–1.4 | `ch01/captures/fallback_observability/` contains the starting application, exact patch, and recorded red and green results. `ch01/app.py` and the focused and broader tests check the maintained repair. |
-| 2 | Offline PR-description generator in Listings 2.2–2.9 | `ch02/local_fixture.py`, `ch02/schema.py`, and `ch02/pr_generator.py` provide the deterministic generator and bounded retry. `ch02/anthropic_adapter.py` is the optional live-provider boundary; `ch02/run_checks.py` separates the recorded repair from the later fixture correction. |
-| 3 | Starting processor and missing-events guard in Listings 3.1–3.2 | `ch03/test_baseline.py` checks the starting happy path; `ch03/captures/event_processor_missing_events/run_capture.py` replays the recorded guard. The later `ch03/event_processor.py` implementation and its tests extend the printed example. |
-| 4 | Listing 4.6 dry-run discriminator and optional endpoint probe | `ch04/test_skeleton.py` checks the assembled pre-replay Listings 4.2–4.5. `ch04/teaching/idempotency_probe.py` compares replay and conflicting-payload behavior on local HTTP fixtures. The original capture stays unchanged. |
-| 5 | Listings 5.2, 5.3 and the separate logging follow-up in 5.6 | `teaching/ch05/timestamp_parser.py` and `teaching/ch05/test_order_assertions.py` supply the parser and intentionally failing weak-assertion example. `ch05/corrections/missing_product_logging/request-logging.diff` and `ch05/tests/test_request_logging.py` preserve the logging correction and its four-check result separately from the captured policy repair. |
-| 6 | Four printed validator tests and maintained runner in Listing 6.3 | Listings 6.1 and 6.2 give three green/one red before the integer policy repair and four green after. `ch06/validate_config.py` is the maintained runner; `ch06/test_cli.py` checks validation and loading-error outputs. Existing packaged JSON fixtures remain the broader nested example; `ch06/cli.py` stays unchanged for capture replay. |
-| 7 | Listing 7.2 and optional worker orchestration | `ch07/demo_agent.py` and `ch07/contract.txt` use a scripted model. `ch07/teaching/orchestrate_adapters.py` validates worker JSON, generates temporary adapters, and checks local and shared behavior before retrying a rejected worker. Offline responses are scripted; live mode can call a configured endpoint. The captured float patch is Listing 7.3. |
+| 1 | Fallback-observability repair and standalone check | `ch01/reader_example/` holds the current compact application and check. `ch01/captures/fallback_observability/` retains the earlier starting application, patch, and recorded results separately. |
+| 2 | Offline PR-description generator in Listings 2.2–2.9 | `ch02/local_fixture.py`, `ch02/schema.py`, and `ch02/pr_generator.py` provide the deterministic generator and bounded retry. `ch02/anthropic_adapter.py` is the optional live-provider boundary; `ch02/captures/cli_retry_wiring/` holds the later reader-layout session and `ch02/run_checks.py` checks the earlier capture and fixture correction. |
+| 3 | Starting processor, missing-events guard, and empty-batch repair | `ch03/captures/event_processor_pytest_session/` records the reader-layout session. Run `ch03/test_reader_session.py` with pytest to replay its checks and patches; the earlier capture remains intact. |
+| 4 | Listings 4.2–4.12: importer, session, and receipt check | `ch04/test_skeleton.py` checks the assembled pre-replay importer. `ch04/captures/reader_layout_409_replay/` records the later reader-layout session. `ch04/test_replay_receipt.py` checks the hardened receipt; the original capture stays unchanged. |
+| 5 | Listings 5.2, 5.3, and 5.11; logging follow-up | `teaching/ch05/timestamp_parser.py` and `teaching/ch05/test_order_assertions.py` supply the parser and intentionally failing weak-assertion example. `ch05/examples/orphan_probe.py` is the standalone red-state reproduction. `ch05/corrections/missing_product_logging/` preserves the later service logging correction separately from the captured repair. |
+| 6 | Eight printed validator cases and maintained runner | The printed tests give seven passes and one failure before the integer policy repair, then eight passes. `ch06/validate_config.py` is the maintained runner; `ch06/test_cli.py` checks validation and loading-error outputs. Existing packaged JSON fixtures remain the broader nested example; `ch06/cli.py` stays unchanged for capture replay. |
+| 7 | Scripted tool loop and worker orchestration | `ch07/demo_agent.py` and `ch07/contract.txt` use a scripted model. `ch07/orchestrate.py` is the printed coordination example. `ch07/teaching/orchestrate_adapters.py` is a separate, more detailed adapter demo. The captured float patch is Listing 7.5. |
 | 8 | Draft, conserving intermediate, repaired allocation | `ch08/teaching/draft_allocation.py`, `ch08/test_allocation.py`, `ch08/test_golden.py`, and `ch08/captures/lost_cent_allocation/run_capture.py`. |
-| 9 | Source-selection trace in section 9.3 | `ch09/teaching/retrieval_demo.py` runs the trace as an optional supplement, using the same records, dates and query. Two required sources give recall 1.0; one gives 0.5 and fails the evidence check. `ch09/retrieval.py` and the sealed package parity record retain the earlier store/model extension. |
+| 9 | Alert repair and source-selection trace | `ch09/teaching/alert_session/` replays the alert repair using the printed test and guard. `ch09/teaching/retrieval_demo.py` runs the source-selection trace; `ch09/retrieval.py` retains the earlier store/model extension. |
 | 10 | Listings 10.4–10.11 | `ch10/teaching/row_probe.py` (10.4, SQLite row probe); `ch10/batch_case/probe_atomicity.py` (10.5, second-write failure trigger); `ch10/batch_case/reminders/repository.py` (10.6, transaction); `ch10/batch_case/reminders/batch_service.py` (10.7–10.8, validation and service); `ch10/batch_case/reminders/batch_handler.py` (10.9, request boundary); `ch10/teaching/sqlite_atomicity_demo.py` (10.10, optional transaction demonstration); `ch10/manual_check.py` (10.11, response and storage). |
-| 11 | Complete standalone policy probe in Listing 11.1 | `ch11/teaching/policy_probe.py` includes the setup, policy branch, and printed result. Accepted 1 and rejected 2/Boolean are checked. `ch11/teaching/README.md` describes the current probe. The checksum-protected `ch11/README.md` and `ch11/parity.md` retain the earlier branch-only listing mapping and do not describe the complete current listing. |
-| 12 | Denominator repair in Listings 12.1–12.3 | `ch12/captures/benchmark_denominator/` holds the starting metric, exact patch, and recorded checks. `ch12/workflow_metrics.py` and `ch12/test_workflow_metrics.py` provide the maintained implementation and tests; `ch12/README.md` explains replay compatibility. |
+| 11 | Standalone policy probe and dry-run release gate | `ch11/teaching/policy_probe.py` and `deployment.json` reproduce the schema and policy checks; `verify_reader_reproduction.py` compares six cases to the captured policy. `release_gate.py` checks the supplied approval and saved plan without deploying. The sealed capture remains unchanged. |
+| 12 | Denominator repair in Listings 12.1–12.3 | `ch12/captures/benchmark_denominator/` holds the starting metric, exact patch, and recorded checks. `ch12/reader_example/` matches the current printed after-state; the older top-level implementation remains for the sealed companion replay. |
 | Appendix A | Parser and cross-module access trials | `appA/parser.py` and `appA/test_parser.py` reproduce the parser trial. `appA/access_trial/` contains the printed store, service and tests. Each verifier checks the expected failure and a temporary reference repair. |
 
 Run each chapter's maintained commands from its README. For the additional standalone examples:
 
 ```sh
 (cd ch04 && python3 -m pytest -q test_skeleton.py)
+(cd ch03 && python3 -m pytest -q test_reader_session.py)
 (cd ch04 && python3 teaching/idempotency_probe.py)
+python3 ch05/tests/test_orphan_probe.py
+(cd ch07 && python3 orchestrate.py)
 (cd ch07 && python3 demo_agent.py)
 (cd ch07 && python3 teaching/orchestrate_adapters.py --demo)
 python3 ch09/teaching/retrieval_demo.py
+(cd ch09 && python3 teaching/alert_session/replay.py)
 python3 ch10/teaching/row_probe.py
 python3 ch10/teaching/sqlite_atomicity_demo.py
-python3 ch11/teaching/policy_probe.py
+(cd ch11/teaching && python3 verify_reader_reproduction.py)
+(cd ch12/reader_example && python3 -m unittest -v test_workflow_metrics)
 python3 appA/verify_trial.py
 python3 appA/verify_access_trial.py
 ```

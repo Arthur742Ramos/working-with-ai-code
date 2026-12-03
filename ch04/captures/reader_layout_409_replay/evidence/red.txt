@@ -1,0 +1,44 @@
+F                                            [100%]
+===================== FAILURES =====================
+________ test_conflict_is_idempotent_replay ________
+
+    def test_conflict_is_idempotent_replay():
+        raw = {
+            "source_id": "C-1",
+            "email": "x@y.co",
+            "name": "X",
+        }
+        row = parse_customer(raw)
+>       result = send_with_retry(
+            row,
+            fake_sender(409),
+            attempts=3,
+        )
+
+test_replay.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+row = CustomerRow(source_id='C-1', email='x@y.co', name='X', key='07e9a9696557f5c8f882be06e799bc09')
+sender = <function fake_sender.<locals>.sender at 0x7fb239417d80>
+attempts = 3
+
+    def send_with_retry(
+        row: CustomerRow,
+        sender: Sender,
+        attempts: int = 3,
+    ) -> ApiResult:
+        request = build_request(row)
+    
+        for attempt in range(1, attempts + 1):
+            result = sender(request)
+            if result.status < 400:
+                return result
+            if result.status not in TRANSIENT:
+>               raise RuntimeError(result.body)
+E               RuntimeError
+
+importer.py:76: RuntimeError
+============= short test summary info ==============
+FAILED test_replay.py::test_conflict_is_idempotent_replay
+1 failed in 0.03s
+exit 1

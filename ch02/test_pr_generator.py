@@ -16,6 +16,8 @@ from schema import SCHEMA
 
 fake_anthropic = types.ModuleType("anthropic")
 fake_anthropic.Anthropic = object
+fake_anthropic.AnthropicError = type(
+    "AnthropicError", (Exception,), {})
 with patch.dict(sys.modules, {"anthropic": fake_anthropic}):
     import anthropic_adapter
 
@@ -260,6 +262,41 @@ class AnthropicAdapterTests(unittest.TestCase):
                     anthropic_adapter.ProviderStopError) as caught:
                 anthropic_adapter.chat([])
         self.assertEqual(caught.exception.stop_reason, "max_tokens")
+
+
+    def test_sdk_error_becomes_provider_error(self):
+        def fail(**_request):
+            raise anthropic_adapter.AnthropicError("timed out")
+
+        client = SimpleNamespace(
+            messages=SimpleNamespace(create=fail))
+        with patch.object(
+            anthropic_adapter,
+            "Anthropic",
+            return_value=client,
+        ):
+            with self.assertRaisesRegex(
+                    anthropic_adapter.ProviderError,
+                    "Provider request failed: timed out"):
+                anthropic_adapter.chat([])
+
+    def test_missing_credentials_become_provider_error(self):
+        def fail(**_request):
+            raise TypeError("Could not resolve authentication")
+
+        client = SimpleNamespace(
+            messages=SimpleNamespace(create=fail))
+        with patch.object(
+            anthropic_adapter,
+            "Anthropic",
+            return_value=client,
+        ):
+            with self.assertRaises(anthropic_adapter.ProviderError):
+                anthropic_adapter.chat([])
+
+    def test_provider_errors_are_runtime_errors(self):
+        self.assertTrue(issubclass(
+            anthropic_adapter.ProviderStopError, RuntimeError))
 
 
 if __name__ == "__main__":

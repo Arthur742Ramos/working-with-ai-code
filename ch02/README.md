@@ -9,6 +9,7 @@ This package contains the finished offline PR-description generator and the veri
 - `pr_generator.py` parses, validates with `jsonschema`, retries, renders, and saves the generated description.
 - `anthropic_adapter.py` is an optional live-provider boundary that uses Anthropic's official Python SDK and rejects incomplete stop reasons before text extraction.
 - `test_pr_generator.py` checks the offline fixture, standards-compliant schema failures, retry bounds, formatting, command-line behavior, and provider stop reasons.
+- `test_cli_retry.py` exercises the printed command-line retry behavior. `captures/cli_retry_wiring/` records the later reader-layout session; the earlier capture remains intact.
 - `pytest.ini` limits ordinary pytest collection to the green top-level suite and excludes `captures/`.
 - `captures/pr_generator_retry_wiring/` preserves the historical red state, exact one-line repair, evidence, and replay runner.
 
@@ -59,6 +60,7 @@ From this directory, run the top-level suite:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 test_pr_generator.py
+PYTHONDONTWRITEBYTECODE=1 python3 test_cli_retry.py
 ```
 
 A passing run reports a test count and `OK` and exits 0. The CLI test writes `pr_description.json` in a temporary directory, which is removed afterward. It does not leave that file beside the test script; run the generator above to keep an output file.
@@ -81,7 +83,7 @@ From this directory, run the wrapper. The historical verifier requires the `patc
 PYTHONDONTWRITEBYTECODE=1 python3 run_checks.py
 ```
 
-The wrapper restores the original `README.md`, `local_fixture.py`, `pr_generator.py`, and `test_pr_generator.py` from `corrections/retry_feedback/historical/` into a temporary copy and runs the unchanged capture verifier there. This verifies the historical red output, one-line repair, focused and broader green evidence, and original 18-test package. It then demonstrates that the new repeated-diff regression fails against that original fixture, and runs all 22 tests against the corrected current package. No historical evidence is rewritten.
+The wrapper restores the original `README.md`, `local_fixture.py`, `pr_generator.py`, `anthropic_adapter.py`, and `test_pr_generator.py` from `corrections/retry_feedback/historical/` into a temporary copy and runs the unchanged capture verifier there. This verifies the historical red output, one-line repair, focused and broader green evidence, and original package suite. It then demonstrates that the repeated-diff regression fails against that original fixture and runs the current generator tests. The reader-layout CLI tests run separately as shown above. No historical evidence is rewritten.
 
 The historical red subprocess is expected to exit 1, and the repaired checks should pass. The follow-on regression also fails against the original fixture. Successful verification exits 0 overall. A checksum, generated-residue, or unexpected test failure is a replay failure, not the expected red result.
 

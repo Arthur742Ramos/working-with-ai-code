@@ -7,7 +7,7 @@
   "review_scope": "The historical review receipt does not certify this follow-on correction.",
   "publication_sha256": {
     ".gitignore": "730b3862ec98ffae4c6e9b21543aa83ef1543cb4ef9598d50087279ece2ed8dd",
-    "README.md": "1fd76f69c478e02a85339a37faf90cfcb0ea59c35b33a86932178100e7d2823e",
+    "README.md": "105690ea82484930f9912ffd281e7c7a729f618cc3329a98c905e1d6a60f6fd3",
     "captures/incident_orphan_product_policy/.gitignore": "5b561aa9ae36ca5ff408c3a22ce239167f80f4d3b6ef53ff095a6136fb824aa8",
     "captures/incident_orphan_product_policy/README.md": "173464e750ad3ecc2c12ce001a5d9da5842493db37cac9b00bfbe14e07b0267e",
     "captures/incident_orphan_product_policy/before/seed.py": "725779b8202a0a2ef77ea6e089153e36d995215cfcf310f07a54c4e6b3bc27b3",
@@ -28,6 +28,7 @@
     "captures/incident_orphan_product_policy/session.md": "b781471302a7d3303231cafb93c8b6059f4df18461ad54530b978329bfd1f2a5",
     "captures/incident_orphan_product_policy/tests/test_orphan_policy.py": "22e9b50365e2fb9e34c3a8098b66d48ecbd29f73da0c05a0918a0766bdfb5c60",
     "captures/incident_orphan_product_policy/tests/test_orphan_policy_broader.py": "ab66761982ce85c4c5b3d6705233a9d7d7c5d33815a2e121f2176a83433658da",
+    "conftest.py": "b1251f90449fb54472624eb671e554faf41a6002d63c32c2950728f7dce3c493",
     "corrections/missing_product_logging/README.md": "a5ad747dca146cf8878adb3c78a29d16bdef6480397695de7c5c904b16c1fcc8",
     "corrections/missing_product_logging/before/README.md": "614c2faa130a0c1ac07dd7363307347814e021b26c9c5977e161adfafc9f413a",
     "corrections/missing_product_logging/before/test_capture_inventory.py": "84a96db03003a2ded629cf07bb846612282239caf8bdf6c98704fbf81c20995e",
@@ -36,12 +37,16 @@
     "corrections/missing_product_logging/evidence/logging-red.exitstatus": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
     "corrections/missing_product_logging/evidence/logging-red.txt": "669a5453af9a26a91ff1e6ecda0a62ce799f62a8e8570bef20ccd281b73f4f6b",
     "corrections/missing_product_logging/request-logging.diff": "d7309ffd0011f1ce8ac461fbfc25be1d26a91d128f253603f669c9e81012ebbf",
+    "examples/orphan_probe.py": "114e011f9d039e7c1e4427516e45639411d3ff55021b296f2565b2ec656ba070",
+    "examples/test_order_assertions.py": "4c5bc8adb1b4565ec83e3b46540ee9b6fc9ea405bafafaf5e9448696b9e9e629",
     "run_checks.py": "37e1a13683b9a30413e37ed84144573a80f60b8e51880aac47c907a5910b2eac",
     "seed.py": "725779b8202a0a2ef77ea6e089153e36d995215cfcf310f07a54c4e6b3bc27b3",
     "server.py": "cbdf740570da0e3790de2d1a42e1004b0a6b7e3a86ae54f668de714fe77d2fb7",
     "tests/test_capture_inventory.py": "5c951748772fe496e9bc68e21a43855ccd1304a2a0dcf44835815c21e77c9d17",
     "tests/test_orphan_policy.py": "22e9b50365e2fb9e34c3a8098b66d48ecbd29f73da0c05a0918a0766bdfb5c60",
     "tests/test_orphan_policy_broader.py": "ab66761982ce85c4c5b3d6705233a9d7d7c5d33815a2e121f2176a83433658da",
-    "tests/test_request_logging.py": "38539e4a72f4c086b63486a24e98c173c5991ae1beb052ff8444d02bbd7d4a4e"
+    "tests/test_orphan_probe.py": "384362521a4e1be3d9aceb7d3534b7fc7f9a8ae7b703c46c995483876c8e2a5f",
+    "tests/test_request_logging.py": "38539e4a72f4c086b63486a24e98c173c5991ae1beb052ff8444d02bbd7d4a4e",
+    "tests/test_support_scripts.py": "94dab25bbbb6ecfd692ba2cf2e6926cb1ea4af432e3efecd9e7a788eff9fc48c"
   }
 }

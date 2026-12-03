@@ -1,0 +1,4 @@
+{
+  "replicas": 6,
+  "rollout": {"max_unavailable": 2}
+}

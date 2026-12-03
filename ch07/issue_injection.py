@@ -20,7 +20,9 @@ def main():
 
     def run_tool(name, args):
         executed.append(name)
-        return ISSUE if name == "read_issue" else "simulated"
+        if name == "read_issue":
+            return ISSUE
+        return "simulated"
 
     try:
         run_agent("Summarize the issue", scripted_model,

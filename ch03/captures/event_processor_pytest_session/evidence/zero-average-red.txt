@@ -1,0 +1,14 @@
+..F                                                  [100%]
+========================= FAILURES =========================
+__________ test_empty_batch_returns_zero_average ___________
+test_events_contract.py:26: in test_empty_batch_returns_zero_average
+    result = run(tmp_path, {"events": []})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_events_contract.py:14: in run
+    return process_events(
+event_processor.py:44: in process_events
+    len(results) / len(users)
+E   ZeroDivisionError: division by zero
+================= short test summary info ==================
+FAILED test_events_contract.py::test_empty_batch_returns_zero_average
+1 failed, 2 passed in <time>

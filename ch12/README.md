@@ -8,6 +8,7 @@ This internal package keeps the final workflow-quality metric, its maintained te
 - `test_workflow_metrics.py` contains the four maintained tests used by the chapter.
 - `pytest.ini` keeps top-level pytest collection out of `captures/`, whose fixture is intentionally red before replay applies the patch.
 - `captures/benchmark_denominator/` preserves the defective red before-state, exact patch, raw evidence, session record, and replay runner.
+- `reader_example/workflow_metrics.py` matches the current chapter's captured after-state. It has the same metric behavior as the top-level implementation but uses the chapter's list-comprehension spelling. The older top-level file remains in place because its checksum is part of the sealed companion capture.
 
 ## Verify the final implementation
 
@@ -15,6 +16,7 @@ Run from this directory:
 
 ```bash
 python3 -m unittest -v test_workflow_metrics
+(cd reader_example && python3 -m unittest -v test_workflow_metrics)
 ```
 
 The expected result is four passing tests. The suite checks failed-attempt inclusion, quality-threshold evaluation, pending-attempt exclusion, and the no-terminal-attempt result. Run this explicit module command rather than recursively collecting `captures/`. If you use pytest, the package-local `pytest.ini` enforces the same boundary.

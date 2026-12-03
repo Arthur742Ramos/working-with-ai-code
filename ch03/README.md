@@ -23,6 +23,7 @@ explicit empty list remains an empty batch.
 - `test_event_processor.py` is the complete maintained top-level suite.
 - `pytest.ini` keeps top-level pytest discovery out of `captures/`.
 - `captures/event_processor_missing_events/` preserves the immutable red before-state, exact patch, raw evidence, and replay runner.
+- `captures/event_processor_pytest_session/` records the later reader-layout session with the missing-events guard and empty-batch repair. Run `python3 -m pytest -q test_reader_session.py` to check its states, patches, and printed output. The earlier capture and its pinned files remain unchanged.
 
 ## Set up an isolated test environment
 

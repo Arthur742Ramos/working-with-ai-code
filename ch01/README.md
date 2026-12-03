@@ -8,6 +8,7 @@ This internal package keeps the accepted rate-limiting implementation, its focus
 - `tests/focused_test.py` exercises a genuine Redis connection failure and checks the application-visible warning plus neighboring per-user limits.
 - `tests/broader_test.py` protects the healthy storage path and checks that it emits no fallback warning.
 - `captures/fallback_observability/` preserves the immutable red before-state, accepted one-line patch, raw evidence, session record, and replay runner.
+- `reader_example/app.py` and `reader_example/check_limiter.py` match the current chapter's compact application and standalone check. This later reader example is separate from the checksum-pinned historical capture.
 
 ## Run the green checks
 
@@ -23,9 +24,13 @@ Then run both maintained top-level checks explicitly:
 ```bash
 .venv/bin/python tests/focused_test.py
 .venv/bin/python tests/broader_test.py
+.venv/bin/python reader_example/check_limiter.py outage
+.venv/bin/python reader_example/check_limiter.py healthy
 ```
 
-Each script defaults to this package's green `app.py`. Use these explicit commands instead of broad test discovery, which could collect the intentionally red fixtures under `captures/` as if they were top-level checks.
+The first two scripts default to the package's green `app.py`; the reader-example script imports the application beside it. Use these explicit commands instead of broad test discovery, which could collect the intentionally red fixtures under `captures/` as if they were top-level checks.
+
+The reader-example application has the logger repair already applied. Remove the `limiter.logger = app.logger` line in a temporary copy to reproduce the outage check's failure, then restore it and rerun. The healthy check starts in a separate process so its storage setting does not share state with the outage check.
 
 ## Replay the captured repair
 

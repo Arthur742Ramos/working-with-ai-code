@@ -1,4 +1,4 @@
-"""Replay the historical capture, then check the current package."""
+"""Replay the historical capture, check the package, replay the print."""
 
 import hashlib
 import os
@@ -59,7 +59,14 @@ def main():
         env=env,
         check=True,
     )
-    print("PASS: historical replay and current package")
+    print("PRINTED SESSION: replaying the alert session", flush=True)
+    subprocess.run(
+        [sys.executable, "-B", "teaching/alert_session/replay.py"],
+        cwd=ROOT,
+        env=env,
+        check=True,
+    )
+    print("PASS: historical replay, current package, printed session")
 
 
 if __name__ == "__main__":

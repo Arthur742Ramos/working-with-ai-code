@@ -17,6 +17,7 @@ option, not part of the Python source; it rejects blocks over 50 lines.
 - `test_importer_package.py` covers parsing, normalization, stable identity, retry behavior, dry run, and the endpoint-specific replay policy. Its distinct module name prevents collision with the capture's retained `tests/test_importer.py`.
 - `test_capture_certification.py` runs disposable package copies to enforce `.work/` cleanup after success, preflight failure, and runtime failure. It also enforces the completed independent-review stage, active verdict, attributable artifact, and preserved historical session language.
 - `migration_case/` contains the schemas, deterministic fixture, reconstructed migration implementation, tests, parity ledger, and plain-text dry-run evidence checked by exact bytes and SHA-256.
+- `captures/reader_layout_409_replay/` records the later session on the files printed in the chapter. `test_reader_capture.py` replays its red state and repair independently of the older capture.
 - `captures/idempotent_409_replay/` preserves the immutable red before-state, exact patch, raw evidence, and a replay runner that checks this package's own importer suite.
 - `pytest.ini` limits routine top-level collection to the maintained package suites and certification checks. Capture internals run only through `run_capture.py`, where the red state is expected and verified.
 

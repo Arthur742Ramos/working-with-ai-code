@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________ test_send_alert_calls_shared_client ______________________
+
+    def test_send_alert_calls_shared_client():
+        try:
+            accepted, calls = observe_shared_call()
+>           assert_exact_shared_call(accepted, calls)
+
+test_alerts.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+accepted = True, calls = []
+
+    def assert_exact_shared_call(accepted, calls):
+        assert accepted is True
+>       assert calls == [
+            ("POST", ALERTS_URL, {"text": "disk 90% full"})
+        ], (
+            "send_alert must route method, URL, and JSON "
+            "through http_client.call"
+        )
+E       AssertionError: send_alert must route method, URL, and JSON through http_client.call
+E       assert [] == [('POST', 'ht...k 90% full'})]
+E         
+E         Right contains one more item: ('POST', 'https://alerts.example.com/api/v1/send', {'text': 'disk 90% full'})
+E         Use -v to get more diff
+
+test_alerts.py:39: AssertionError
+=========================== short test summary info ============================
+FAILED test_alerts.py::test_send_alert_calls_shared_client - AssertionError: ...
+1 failed in 0.03s

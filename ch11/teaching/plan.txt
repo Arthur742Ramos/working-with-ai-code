@@ -1,0 +1,7 @@
+service=sample-api
+environment=production
+revision=sample-api:1.7.2 -> sample-api:1.8.0
+rollout=batch 2, max unavailable 1
+health=/ready, error rate <= 0.020
+rollback=sample-api:1.7.2
+policy=PASS

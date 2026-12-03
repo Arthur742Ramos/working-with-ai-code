@@ -1,0 +1,10 @@
+--- a/event_processor.py
++++ b/event_processor.py
+@@ -42,6 +42,7 @@
+         "per_user": users,
+         "avg_events": (
+             len(results) / len(users)
++            if users else 0
+         )
+     }
+ 

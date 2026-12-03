@@ -82,6 +82,12 @@ def test_duplicate_receipt_member_is_rejected(name, before):
         send_with_retry(ROW, lambda _: ApiResult(409, body))
 
 
+def test_excessively_nested_receipt_fails_closed():
+    body = "[" * 2000 + "]" * 2000
+    with pytest.raises(RuntimeError):
+        send_with_retry(ROW, lambda _: ApiResult(409, body))
+
+
 @pytest.mark.parametrize(("name", "expected"), [
     ("A", "dfa189e70d956d7c4f7f50e5cea4ed40"
           "b9c8e324d647ba47230556057b6b0ed3"),

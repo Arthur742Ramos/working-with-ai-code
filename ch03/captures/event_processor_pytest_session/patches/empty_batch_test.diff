@@ -1,0 +1,15 @@
+--- a/test_events_contract.py
++++ b/test_events_contract.py
+@@ -22,6 +22,9 @@
+         run(tmp_path, {"not_events": []})
+ 
+ 
+-def test_empty_events_is_not_missing(tmp_path):
+-    with pytest.raises(ZeroDivisionError):
+-        run(tmp_path, {"events": []})
++def test_empty_batch_returns_zero_average(tmp_path):
++    result = run(tmp_path, {"events": []})
++    assert result["total_events"] == 0
++    assert result["avg_events"] == 0
++    saved = (tmp_path / "out.json").read_text()
++    assert json.loads(saved) == result

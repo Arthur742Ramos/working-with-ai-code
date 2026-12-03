@@ -44,8 +44,10 @@ def chat(messages,
             or [m["role"] for m in messages]
             != ["user", "assistant", "user"]
             or messages[1]["content"] != "not-json"):
-        raise AssertionError("retry lost conversation history")
+        raise AssertionError(
+            "retry lost conversation history")
     correction = messages[-1]["content"]
+
     if not correction.startswith(
             "That JSON was invalid: Expecting value:"):
         raise AssertionError(

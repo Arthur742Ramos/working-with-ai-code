@@ -1,0 +1,14 @@
+.F.                                                  [100%]
+========================= FAILURES =========================
+__________ test_missing_events_raises_value_error __________
+test_events_contract.py:22: in test_missing_events_raises_value_error
+    run(tmp_path, {"not_events": []})
+test_events_contract.py:14: in run
+    return process_events(
+event_processor.py:12: in process_events
+    for event in data["events"]:
+                 ^^^^^^^^^^^^^^
+E   KeyError: 'events'
+================= short test summary info ==================
+FAILED test_events_contract.py::test_missing_events_raises_value_error
+1 failed, 2 passed in <time>
