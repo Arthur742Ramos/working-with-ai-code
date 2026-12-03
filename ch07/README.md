@@ -117,5 +117,5 @@ Replay rebuilds disposable red and repaired states, compares them with the store
 - `run_agent` limits tools and steps, but it does not enforce path or argument policy, spend caps, wall-clock deadlines, repeated-failure stops, or external success checks.
 - A model response without a tool call ends `run_agent`; the caller must still verify any completion claim.
 - The validator deliberately rejects `float` subclasses, integers used as floats, decimal objects, strings, and coercion. The final suite now tests the subclass boundary explicitly.
-- The printed strengthened replay and its focused check cover five values, including a float subclass. The top-level suite also tests that boundary; the chapter distinguishes the strengthened replay from the original agent session.
+- The printed focused check covers five values, including a float subclass. The top-level suite also tests that boundary. The capture's session record preserves the original four-case check.
 - The minimal loop has no networked model adapter or production sandbox. Its callers supply `ask_model` and `run_tool` and own their security boundaries; the separate orchestration example has an optional chat endpoint, not a sandbox.
