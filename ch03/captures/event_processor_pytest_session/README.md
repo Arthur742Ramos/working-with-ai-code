@@ -48,3 +48,5 @@ To rewrite the evidence after an intentional, reviewed change, run
 The older `event_processor_missing_events/` capture records the same guard
 with script-based checks. The chapter now prints this pytest session instead,
 because every file it runs appears in the chapter.
+
+The tool label in this record is retained as recorded; this package does not contain native session logs to independently verify it.

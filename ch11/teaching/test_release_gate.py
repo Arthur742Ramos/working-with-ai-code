@@ -137,3 +137,23 @@ def test_missing_approver_is_a_tool_error(tmp_path: Path) -> None:
     )
     assert result.returncode == 1
     assert result.stdout == "tool_error=unreadable gate input\n"
+
+
+@pytest.mark.parametrize(
+    ("expiry", "now"),
+    [
+        ("2030-04-25T10:00:00", "2030-04-25T09:30:00"),
+        ("2030-04-25T10:00:00", BEFORE_EXPIRY),
+        ("2030-04-25T10:00:00+00:00", "2030-04-25T09:30:00"),
+    ],
+)
+def test_naive_timestamps_are_a_tool_error(
+    tmp_path: Path, expiry: str, now: str,
+) -> None:
+    approval = _approval()
+    approval["expires_at"] = expiry
+    approval_file = tmp_path / "approval.json"
+    approval_file.write_text(json.dumps(approval), encoding="utf-8")
+    result = _run("plan.txt", str(approval_file), TARGET, now)
+    assert result.returncode == 1
+    assert result.stdout == "tool_error=unreadable gate input\n"

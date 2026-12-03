@@ -36,3 +36,5 @@ cp captures/cli_retry_wiring/before/pr_generator.py "$work"/
 ```
 
 Run the block from the `ch02` directory.
+
+The tool and model labels in this record are retained as recorded; this package does not contain native session logs to independently verify them.

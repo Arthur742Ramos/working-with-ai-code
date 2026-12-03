@@ -17,3 +17,5 @@ commands, output, and diff are the session's own.
 
 `../../test_reader_capture.py` replays the capture in a temporary directory and
 checks the red line, the patch, and both green summaries.
+
+The tool label in this record is retained as recorded; this package does not contain native session logs to independently verify it.

@@ -27,6 +27,8 @@ def gate_failures(
     expires = datetime.fromisoformat(
         approval["expires_at"]
     )
+    if now.utcoffset() is None or expires.utcoffset() is None:
+        raise ValueError("timestamps require offsets")
     if now >= expires:
         failures.append("approval has expired")
     return failures
