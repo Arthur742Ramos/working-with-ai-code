@@ -6,20 +6,19 @@ This self-contained package keeps the bounded tool-use loop, the final JSON vali
 
 - `agent_loop.py` is the complete implementation printed as Listing 7.1, "A minimal bounded tool-use loop."
 - `demo_agent.py` and `contract.txt` make Listing 7.2 runnable with `python3 demo_agent.py`. Its adapter is scripted: no model or network is invoked.
-- `test_strict_float.py` is Listing 7.3, the compact pytest check for exact built-in `float` validation.
-- `captures/strict_float_validator/patches/strict_float_validator.diff` is the exact one-line production diff printed as Listing 7.4, "The one-line float registration."
-- `orchestrate.py` is Listing 7.5, the compact scripted coordination example that redispatches only the rejected worker.
-- `issue_injection.py` is Listing 7.6. Run `python3 issue_injection.py` to see the host deny a scripted request to call a disabled messaging tool. Both the model and tool are simulated; no message is sent.
-- `teaching/orchestrate_adapters.py` is the fuller file-generating orchestration supplement: it coordinates three worker requests, creates scoped adapter files in a temporary workspace, and checks the assembled result. Offline workers are scripted; live mode sends separate requests to a configured chat-completions-compatible endpoint.
-- `validator.py` is the maintained green after-state exercised by the package tests. It is support code, not a separate numbered listing.
+- Listing 7.3 prints the starting `validator.py` before adding strict float support (matching `captures/strict_float_validator/before/validator.py` without the module docstring); `validator.py` at package root is the maintained green after-state exercised by the package tests.
+- `test_strict_float.py` is Listing 7.4, "Strict-float cases in test_strict_float.py."
+- `captures/strict_float_validator/patches/strict_float_validator.diff` is the one-line production diff printed as Listing 7.5, "The one-line float registration."
+- `orchestrate.py` is Listing 7.6, "Redispatch only the rejected worker."
+- `issue_injection.py` is Listing 7.7. Run `python3 issue_injection.py` to see the host deny a scripted request to call a disabled messaging tool. Both the model and tool are simulated; no message is sent.
+- `teaching/orchestrate_adapters.py` coordinates three worker requests, creates scoped adapter files in a temporary workspace, and checks the assembled result. Offline workers are scripted; live mode sends separate requests to a configured chat-completions-compatible endpoint.
 - `cli.py` is the runnable command-line wrapper for the validator. It is support code, not a numbered listing.
-- Tables 7.1 through 7.6 describe stop conditions, workflow choice, worker contracts, failure routing, recovery budgets, and autonomy postures. They are conceptual decision aids and have no executable table artifact in this package.
+- Tables 7.1 through 7.5 describe stop conditions, workflow choice, failure routing, recovery budgets, and autonomy postures. They are conceptual decision aids and have no executable table artifact in this package.
 
 ## Files
 
 - `test_agent_loop.py` checks final text, allowed tool execution, forbidden tools, and step-budget exhaustion.
 - `test_issue_injection.py` checks the denied request, a benign issue, and a control in which the harmless simulated tool is allowed.
-- `test_strict_float.py` contains the five printed strict-float boundary cases from Listing 7.3.
 - `test_validator.py` contains nine final-state checks, including the explicit policy that a `float` subclass is rejected.
 - `fixtures/` contains one schema plus valid and invalid configuration files for the CLI.
 - `pytest.ini` limits top-level discovery to `test_*.py` outside `captures/`, so historical capture internals run only through their replay command.
@@ -33,11 +32,11 @@ Run from this directory:
 python3 -m pytest -q -p no:cacheprovider
 ```
 
-The expected result is 36 passing tests: four bounded-loop tests, three injection-example tests, five printed strict-float tests, nine validator tests, and fifteen orchestration checks. Pytest does not recurse into `captures/`.
+The expected result is 36 passing tests: four bounded-loop tests, three injection-example tests, five strict-float tests, nine validator tests, and fifteen orchestration checks. Pytest does not recurse into `captures/`.
 
 ## Run the orchestration example
 
-From `ch07/`, run the compact printed orchestration example (Listing 7.5):
+From `ch07/`, run the compact printed orchestration example (Listing 7.6):
 
 ```bash
 python3 orchestrate.py
