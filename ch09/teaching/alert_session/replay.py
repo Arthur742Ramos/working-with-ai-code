@@ -43,8 +43,11 @@ RUNS = (
 
 def pytest_env():
     env = dict(os.environ)
-    for name in ("PYTHONPATH", "PYTEST_ADDOPTS"):
+    # Pytest expands assertion diffs on CI and wraps output at the
+    # terminal width. Match the capture's local 80-column display.
+    for name in ("PYTHONPATH", "PYTEST_ADDOPTS", "CI", "BUILD_NUMBER"):
         env.pop(name, None)
+    env["COLUMNS"] = "80"
     return env
 
 

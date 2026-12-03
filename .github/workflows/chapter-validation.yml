@@ -186,6 +186,8 @@ jobs:
           python incident_triage.py incident.jsonl deploy-104
           python pipeline.py
           python captures/deployment_policy_value/run_capture.py
+          python -m pytest -q -p no:cacheprovider teaching/test_release_gate.py
+          python teaching/verify_reader_reproduction.py
       - name: Reader-workflow and capture regressions
         if: ${{ !cancelled() && steps.runtime.outcome == 'success' }}
         run: python -m pytest -q -p no:cacheprovider tests

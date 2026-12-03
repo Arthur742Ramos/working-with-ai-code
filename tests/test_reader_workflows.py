@@ -35,7 +35,7 @@ def pytest_at(cwd, *targets, status=0, env=None):
     return run(cwd, sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *targets, status=status, env=env)
 
 
-@pytest.mark.parametrize("chapter,count", [("ch07", 31), ("ch08", 10), ("ch09", 28), ("ch10", 57), ("ch11", 29)])
+@pytest.mark.parametrize("chapter,count", [("ch07", 35), ("ch08", 10), ("ch09", 28), ("ch10", 57), ("ch11", 29)])
 def test_final_package_is_self_contained(tmp_path, chapter, count):
     package = tmp_path / chapter
     shutil.copytree(ROOT / chapter, package, ignore=IGNORED)
@@ -146,3 +146,15 @@ def test_documented_isolation_block_cleans_up_and_returns(tmp_path, chapter):
     pytest_temp.mkdir()
     run(ROOT / chapter, "bash", "-c", block + '\nexit_code=$?\ntest "$exit_code" -eq 0 && test "$PWD" = "$starting_dir"', env={"TMPDIR": str(package_copies), "PYTEST_DEBUG_TEMPROOT": str(pytest_temp), "starting_dir": str(ROOT / chapter)})
     assert list(package_copies.iterdir()) == []
+
+
+def test_ch09_alert_replay_handles_ci_display_settings():
+    package = ROOT / "ch09"
+    output = run(
+        package,
+        sys.executable,
+        "teaching/alert_session/replay.py",
+        env={"CI": "true", "BUILD_NUMBER": "123", "COLUMNS": "120"},
+    )
+    assert "FOCUSED_RED: ok" in output
+    assert "PROJECT_GREEN: ok" in output
