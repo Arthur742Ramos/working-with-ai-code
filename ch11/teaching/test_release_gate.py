@@ -6,6 +6,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import pytest
+
 import release_gate
 
 
@@ -103,6 +105,33 @@ def test_unreadable_approval_is_a_tool_error(
 ) -> None:
     broken = tmp_path / "approval.json"
     broken.write_text("{}", encoding="utf-8")
+    result = _run(
+        "plan.txt", str(broken), TARGET, BEFORE_EXPIRY
+    )
+    assert result.returncode == 1
+    assert result.stdout == "tool_error=unreadable gate input\n"
+
+
+@pytest.mark.parametrize("value", [None, "", "   ", 42, [], {}])
+def test_invalid_approver_is_a_tool_error(
+    tmp_path: Path, value,
+) -> None:
+    approval = _approval()
+    approval["approver"] = value
+    broken = tmp_path / "approval.json"
+    broken.write_text(json.dumps(approval), encoding="utf-8")
+    result = _run(
+        "plan.txt", str(broken), TARGET, BEFORE_EXPIRY
+    )
+    assert result.returncode == 1
+    assert result.stdout == "tool_error=unreadable gate input\n"
+
+
+def test_missing_approver_is_a_tool_error(tmp_path: Path) -> None:
+    approval = _approval()
+    del approval["approver"]
+    broken = tmp_path / "approval.json"
+    broken.write_text(json.dumps(approval), encoding="utf-8")
     result = _run(
         "plan.txt", str(broken), TARGET, BEFORE_EXPIRY
     )

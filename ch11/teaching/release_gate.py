@@ -16,6 +16,9 @@ def gate_failures(
     target: str,
     now: datetime,
 ) -> list[str]:
+    approver = approval["approver"]
+    if not isinstance(approver, str) or not approver.strip():
+        raise ValueError("missing approver")
     failures = []
     if approval["target"] != target:
         failures.append("approval names another target")
